@@ -1,0 +1,32 @@
+graph ER {
+  graph [rankdir=LR, nodesep=0.35, ranksep=0.7, fontname="Helvetica", splines=true, bgcolor="white"];
+  node  [shape=plaintext, fontname="Helvetica", fontsize=10];
+  edge  [fontname="Helvetica", fontsize=9];
+  carrier [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3">
+    <tr><td bgcolor="#e8e8e8"><b>carrier</b></td></tr>
+    <tr><td align="left"><u>carrier_code</u><br align="left"/>carrier_name<br align="left"/></td></tr></table>>];
+  cancel [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3">
+    <tr><td bgcolor="#e8e8e8"><b>cancellation_reason</b></td></tr>
+    <tr><td align="left"><u>code</u><br align="left"/>description<br align="left"/></td></tr></table>>];
+  flight [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3">
+    <tr><td bgcolor="#e8e8e8"><b>flight</b></td></tr>
+    <tr><td align="left"><u>flight_id</u><br align="left"/>flight_date, flight_number, tail_number<br align="left"/>carrier_code (FK)<br align="left"/>origin_id, dest_id (FK)<br align="left"/>cancellation_code (FK)<br align="left"/>sched_dep_utc, sched_arr_utc<br align="left"/>dep_hour_utc, arr_hour_utc<br align="left"/>sched_dep_local_hour<br align="left"/>dep_delay, arr_delay<br align="left"/>cancelled, diverted, distance<br align="left"/></td></tr></table>>];
+  cause [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3">
+    <tr><td bgcolor="#e8e8e8"><b>flight_delay_cause</b></td></tr>
+    <tr><td align="left"><u>flight_id</u> (FK)<br align="left"/>carrier_min, weather_min<br align="left"/>nas_min, security_min<br align="left"/>late_aircraft_min<br align="left"/></td></tr></table>>];
+  airport [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3">
+    <tr><td bgcolor="#e8e8e8"><b>airport</b></td></tr>
+    <tr><td align="left"><u>airport_id</u><br align="left"/>iata_code, name, city, state<br align="left"/>latitude, longitude<br align="left"/>tz_name, coord_source<br align="left"/></td></tr></table>>];
+  weather [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3">
+    <tr><td bgcolor="#e8e8e8"><b>weather_hourly</b></td></tr>
+    <tr><td align="left"><u>airport_id</u> (FK)<br align="left"/><u>obs_hour_utc</u><br align="left"/>temp_c, precip_mm, snowfall_cm<br align="left"/>wind_kmh, gust_kmh<br align="left"/>cloud_low_pct, weather_code<br align="left"/></td></tr></table>>];
+  carrier -- flight [taillabel="1", headlabel="N"];
+  cancel  -- flight [taillabel="1", headlabel="N"];
+  flight  -- cause  [taillabel="1", headlabel="0..1"];
+  flight  -- airport [label="origin", taillabel="N", headlabel="1"];
+  flight  -- airport [label="dest", taillabel="N", headlabel="1"];
+  airport -- weather [taillabel="1", headlabel="N"];
+  flight  -- weather [style=dashed, label="join on (airport, UTC hour)"];
+  {rank=same; carrier; cancel;}
+  {rank=same; airport; weather;}
+}

@@ -1,0 +1,7 @@
+pymysql>=1.1
+cryptography>=42      # MySQL 8 default auth (caching_sha2_password) over TCP
+pandas>=2.2
+requests>=2.31
+timezonefinder>=6.5   # time zones for airports missing from OpenFlights
+tabulate>=0.9         # markdown tables in results/experiments.md
+streamlit>=1.50

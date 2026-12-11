@@ -1,0 +1,16 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: flightdb-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: flightdb
+      MYSQL_DATABASE: flightdb
+    command:
+      - --local-infile=1
+      - --innodb-buffer-pool-size=1G   # flight table + indexes fit in memory
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+volumes:
+  mysql-data:

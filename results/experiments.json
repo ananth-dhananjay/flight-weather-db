@@ -1,0 +1,3431 @@
+{
+  "mysql_version": "8.4.13",
+  "buffer_pool_mb": 1024.0,
+  "tables": [
+    {
+      "table": "airport",
+      "rows": 356,
+      "data_mb": 0.1,
+      "index_mb": 0.0
+    },
+    {
+      "table": "cancellation_reason",
+      "rows": 4,
+      "data_mb": 0.0,
+      "index_mb": 0.0
+    },
+    {
+      "table": "carrier",
+      "rows": 13,
+      "data_mb": 0.0,
+      "index_mb": 0.0
+    },
+    {
+      "table": "flight",
+      "rows": 3488372,
+      "data_mb": 271.8,
+      "index_mb": 290.5
+    },
+    {
+      "table": "flight_delay_cause",
+      "rows": 752722,
+      "data_mb": 25.5,
+      "index_mb": 0.0
+    },
+    {
+      "table": "weather_hourly",
+      "rows": 1572096,
+      "data_mb": 74.6,
+      "index_mb": 0.0
+    }
+  ],
+  "records": [
+    {
+      "experiment": "F1",
+      "design": "no index",
+      "condition": "ORD (180,355 departures), 1 day",
+      "median_ms": 808.0,
+      "runs_ms": [
+        838.0,
+        808.0,
+        801.0
+      ],
+      "access_table": "f",
+      "flight_access": "ALL / -",
+      "est_rows": 3472866,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": "fk_flight_dest",
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 3472866,
+          "filtered": 0.33,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=701815 rows=100) (actual time=801..801 rows=100 loops=1)\n    -> Nested loop inner join  (cost=701815 rows=3.47e+6) (actual time=801..801 rows=100 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=351635 rows=3.47e+6) (actual time=801..801 rows=100 loops=1)\n            -> Filter: ((f.flight_date = DATE'2026-01-01') and (f.origin_id = 13930) and (f.dep_delay >= 15))  (cost=351635 rows=3.47e+6) (actual time=0.728..801 rows=291 loops=1)\n                -> Table scan on f  (cost=351635 rows=3.47e+6) (actual time=0.171..714 rows=3.49e+6 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=582e-6..597e-6 rows=1 loops=100)\n"
+    },
+    {
+      "experiment": "F1",
+      "design": "no index",
+      "condition": "ORD (180,355 departures), all months",
+      "median_ms": 888.0,
+      "runs_ms": [
+        888.0,
+        848.0,
+        969.0
+      ],
+      "access_table": "f",
+      "flight_access": "ALL / -",
+      "est_rows": 3472866,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 1.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": "fk_flight_dest",
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 3472866,
+          "filtered": 0.37,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=702136 rows=100) (actual time=969..969 rows=100 loops=1)\n    -> Nested loop inner join  (cost=702136 rows=3.47e+6) (actual time=969..969 rows=100 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=351635 rows=3.47e+6) (actual time=969..969 rows=100 loops=1)\n            -> Filter: ((f.origin_id = 13930) and (f.flight_date between '2026-01-01' and '2026-06-30') and (f.dep_delay >= 15))  (cost=351635 rows=3.47e+6) (actual time=0.215..958 rows=46394 loops=1)\n                -> Table scan on f  (cost=351635 rows=3.47e+6) (actual time=0.171..847 rows=3.49e+6 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=681e-6..695e-6 rows=1 loops=100)\n"
+    },
+    {
+      "experiment": "F1",
+      "design": "no index",
+      "condition": "PAE (753 departures), 1 day",
+      "median_ms": 805.0,
+      "runs_ms": [
+        801.0,
+        805.0,
+        837.0
+      ],
+      "access_table": "f",
+      "flight_access": "ALL / -",
+      "est_rows": 3472866,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": "fk_flight_dest",
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 3472866,
+          "filtered": 0.33,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=701815 rows=100) (actual time=837..837 rows=2 loops=1)\n    -> Nested loop inner join  (cost=701815 rows=3.47e+6) (actual time=837..837 rows=2 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=351635 rows=3.47e+6) (actual time=837..837 rows=2 loops=1)\n            -> Filter: ((f.flight_date = DATE'2026-01-01') and (f.origin_id = 14004) and (f.dep_delay >= 15))  (cost=351635 rows=3.47e+6) (actual time=18.3..837 rows=2 loops=1)\n                -> Table scan on f  (cost=351635 rows=3.47e+6) (actual time=0.181..749 rows=3.49e+6 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=0.00421..0.00423 rows=1 loops=2)\n"
+    },
+    {
+      "experiment": "F1",
+      "design": "no index",
+      "condition": "PAE (753 departures), all months",
+      "median_ms": 790.0,
+      "runs_ms": [
+        790.0,
+        790.0,
+        814.0
+      ],
+      "access_table": "f",
+      "flight_access": "ALL / -",
+      "est_rows": 3472866,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": "fk_flight_dest",
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 3472866,
+          "filtered": 0.37,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=702136 rows=100) (actual time=814..814 rows=80 loops=1)\n    -> Nested loop inner join  (cost=702136 rows=3.47e+6) (actual time=814..814 rows=80 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=351635 rows=3.47e+6) (actual time=814..814 rows=80 loops=1)\n            -> Filter: ((f.origin_id = 14004) and (f.flight_date between '2026-01-01' and '2026-06-30') and (f.dep_delay >= 15))  (cost=351635 rows=3.47e+6) (actual time=18.2..814 rows=80 loops=1)\n                -> Table scan on f  (cost=351635 rows=3.47e+6) (actual time=0.191..736 rows=3.49e+6 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=428e-6..444e-6 rows=1 loops=80)\n"
+    },
+    {
+      "experiment": "F1",
+      "design": "(origin_id)",
+      "condition": "ORD (180,355 departures), 1 day",
+      "median_ms": 136.0,
+      "runs_ms": [
+        136.0,
+        136.0,
+        136.0
+      ],
+      "access_table": "f",
+      "flight_access": "ref / x_origin",
+      "est_rows": 355632,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ref",
+          "possible_keys": "fk_flight_dest,x_origin",
+          "key": "x_origin",
+          "key_len": "4",
+          "ref": "const",
+          "rows": 355632,
+          "filtered": 3.33,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=52757 rows=100) (actual time=136..136 rows=100 loops=1)\n    -> Nested loop inner join  (cost=52757 rows=355632) (actual time=136..136 rows=100 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=14230 rows=355632) (actual time=136..136 rows=100 loops=1)\n            -> Filter: ((f.flight_date = DATE'2026-01-01') and (f.dep_delay >= 15))  (cost=14230 rows=355632) (actual time=0.818..136 rows=291 loops=1)\n                -> Index lookup on f using x_origin (origin_id=13930)  (cost=14230 rows=355632) (actual time=0.807..131 rows=180355 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=555e-6..572e-6 rows=1 loops=100)\n"
+    },
+    {
+      "experiment": "F1",
+      "design": "(origin_id)",
+      "condition": "ORD (180,355 departures), all months",
+      "median_ms": 164.0,
+      "runs_ms": [
+        164.0,
+        164.0,
+        162.0
+      ],
+      "access_table": "f",
+      "flight_access": "ref / x_origin",
+      "est_rows": 355632,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 1.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ref",
+          "possible_keys": "fk_flight_dest,x_origin",
+          "key": "x_origin",
+          "key_len": "4",
+          "ref": "const",
+          "rows": 355632,
+          "filtered": 3.7,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=53217 rows=100) (actual time=162..162 rows=100 loops=1)\n    -> Nested loop inner join  (cost=53217 rows=355632) (actual time=162..162 rows=100 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=14362 rows=355632) (actual time=162..162 rows=100 loops=1)\n            -> Filter: ((f.flight_date between '2026-01-01' and '2026-06-30') and (f.dep_delay >= 15))  (cost=14362 rows=355632) (actual time=0.744..152 rows=46394 loops=1)\n                -> Index lookup on f using x_origin (origin_id=13930)  (cost=14362 rows=355632) (actual time=0.74..128 rows=180355 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=569e-6..586e-6 rows=1 loops=100)\n"
+    },
+    {
+      "experiment": "F1",
+      "design": "(origin_id)",
+      "condition": "PAE (753 departures), 1 day",
+      "median_ms": 0.56,
+      "runs_ms": [
+        0.58,
+        0.56,
+        0.56
+      ],
+      "access_table": "f",
+      "flight_access": "ref / x_origin",
+      "est_rows": 753,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ref",
+          "possible_keys": "fk_flight_dest,x_origin",
+          "key": "x_origin",
+          "key_len": "4",
+          "ref": "const",
+          "rows": 753,
+          "filtered": 3.33,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=272 rows=100) (actual time=0.561..0.562 rows=2 loops=1)\n    -> Nested loop inner join  (cost=272 rows=753) (actual time=0.561..0.562 rows=2 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=191 rows=753) (actual time=0.56..0.56 rows=2 loops=1)\n            -> Filter: ((f.flight_date = DATE'2026-01-01') and (f.dep_delay >= 15))  (cost=191 rows=753) (actual time=0.0513..0.559 rows=2 loops=1)\n                -> Index lookup on f using x_origin (origin_id=14004)  (cost=191 rows=753) (actual time=0.0508..0.54 rows=753 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.254 rows=1) (actual time=438e-6..478e-6 rows=1 loops=2)\n"
+    },
+    {
+      "experiment": "F1",
+      "design": "(origin_id)",
+      "condition": "PAE (753 departures), all months",
+      "median_ms": 0.69,
+      "runs_ms": [
+        0.69,
+        0.69,
+        0.69
+      ],
+      "access_table": "f",
+      "flight_access": "ref / x_origin",
+      "est_rows": 753,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ref",
+          "possible_keys": "fk_flight_dest,x_origin",
+          "key": "x_origin",
+          "key_len": "4",
+          "ref": "const",
+          "rows": 753,
+          "filtered": 3.7,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=273 rows=100) (actual time=0.656..0.692 rows=80 loops=1)\n    -> Nested loop inner join  (cost=273 rows=753) (actual time=0.655..0.69 rows=80 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=191 rows=753) (actual time=0.654..0.657 rows=80 loops=1)\n            -> Filter: ((f.flight_date between '2026-01-01' and '2026-06-30') and (f.dep_delay >= 15))  (cost=191 rows=753) (actual time=0.0528..0.646 rows=80 loops=1)\n                -> Index lookup on f using x_origin (origin_id=14004)  (cost=191 rows=753) (actual time=0.0521..0.55 rows=753 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.254 rows=1) (actual time=334e-6..350e-6 rows=1 loops=80)\n"
+    },
+    {
+      "experiment": "F1",
+      "design": "(flight_date)",
+      "condition": "ORD (180,355 departures), 1 day",
+      "median_ms": 12.9,
+      "runs_ms": [
+        13.2,
+        12.9,
+        12.9
+      ],
+      "access_table": "f",
+      "flight_access": "ref / x_date",
+      "est_rows": 32368,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ref",
+          "possible_keys": "fk_flight_dest,x_date",
+          "key": "x_date",
+          "key_len": "3",
+          "ref": "const",
+          "rows": 32368,
+          "filtered": 3.33,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=11706 rows=100) (actual time=12.8..12.9 rows=100 loops=1)\n    -> Nested loop inner join  (cost=11706 rows=32368) (actual time=12.8..12.9 rows=100 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=8200 rows=32368) (actual time=12.8..12.8 rows=100 loops=1)\n            -> Filter: ((f.origin_id = 13930) and (f.dep_delay >= 15))  (cost=8200 rows=32368) (actual time=0.864..12.8 rows=291 loops=1)\n                -> Index lookup on f using x_date (flight_date=DATE'2026-01-01')  (cost=8200 rows=32368) (actual time=0.855..12.4 rows=17388 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=507e-6..523e-6 rows=1 loops=100)\n"
+    },
+    {
+      "experiment": "F1",
+      "design": "(flight_date)",
+      "condition": "ORD (180,355 departures), all months",
+      "median_ms": 838.0,
+      "runs_ms": [
+        868.0,
+        838.0,
+        823.0
+      ],
+      "access_table": "f",
+      "flight_access": "ALL / -",
+      "est_rows": 3472000,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 1.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": "fk_flight_dest,x_date",
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 3472000,
+          "filtered": 1.67,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=713213 rows=100) (actual time=823..823 rows=100 loops=1)\n    -> Nested loop inner join  (cost=713213 rows=3.47e+6) (actual time=823..823 rows=100 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=351548 rows=3.47e+6) (actual time=823..823 rows=100 loops=1)\n            -> Filter: ((f.origin_id = 13930) and (f.flight_date between '2026-01-01' and '2026-06-30') and (f.dep_delay >= 15))  (cost=351548 rows=3.47e+6) (actual time=0.209..813 rows=46394 loops=1)\n                -> Table scan on f  (cost=351548 rows=3.47e+6) (actual time=0.165..711 rows=3.49e+6 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=590e-6..604e-6 rows=1 loops=100)\n"
+    },
+    {
+      "experiment": "F1",
+      "design": "(flight_date)",
+      "condition": "PAE (753 departures), 1 day",
+      "median_ms": 12.6,
+      "runs_ms": [
+        12.8,
+        12.5,
+        12.6
+      ],
+      "access_table": "f",
+      "flight_access": "ref / x_date",
+      "est_rows": 32368,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ref",
+          "possible_keys": "fk_flight_dest,x_date",
+          "key": "x_date",
+          "key_len": "3",
+          "ref": "const",
+          "rows": 32368,
+          "filtered": 3.33,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=11706 rows=100) (actual time=12.6..12.6 rows=2 loops=1)\n    -> Nested loop inner join  (cost=11706 rows=32368) (actual time=12.6..12.6 rows=2 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=8200 rows=32368) (actual time=12.6..12.6 rows=2 loops=1)\n            -> Filter: ((f.origin_id = 14004) and (f.dep_delay >= 15))  (cost=8200 rows=32368) (actual time=2.64..12.6 rows=2 loops=1)\n                -> Index lookup on f using x_date (flight_date=DATE'2026-01-01')  (cost=8200 rows=32368) (actual time=0.809..12.2 rows=17388 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=729e-6..771e-6 rows=1 loops=2)\n"
+    },
+    {
+      "experiment": "F1",
+      "design": "(flight_date)",
+      "condition": "PAE (753 departures), all months",
+      "median_ms": 787.0,
+      "runs_ms": [
+        787.0,
+        787.0,
+        784.0
+      ],
+      "access_table": "f",
+      "flight_access": "ALL / -",
+      "est_rows": 3472000,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": "fk_flight_dest,x_date",
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 3472000,
+          "filtered": 1.67,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=713213 rows=100) (actual time=784..784 rows=80 loops=1)\n    -> Nested loop inner join  (cost=713213 rows=3.47e+6) (actual time=784..784 rows=80 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=351548 rows=3.47e+6) (actual time=784..784 rows=80 loops=1)\n            -> Filter: ((f.origin_id = 14004) and (f.flight_date between '2026-01-01' and '2026-06-30') and (f.dep_delay >= 15))  (cost=351548 rows=3.47e+6) (actual time=17.3..784 rows=80 loops=1)\n                -> Table scan on f  (cost=351548 rows=3.47e+6) (actual time=0.176..708 rows=3.49e+6 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=434e-6..448e-6 rows=1 loops=80)\n"
+    },
+    {
+      "experiment": "F1",
+      "design": "(origin_id, flight_date)",
+      "condition": "ORD (180,355 departures), 1 day",
+      "median_ms": 0.75,
+      "runs_ms": [
+        0.76,
+        0.75,
+        0.74
+      ],
+      "access_table": "f",
+      "flight_access": "ref / x_origin_date",
+      "est_rows": 883,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ref",
+          "possible_keys": "fk_flight_dest,x_origin_date",
+          "key": "x_origin_date",
+          "key_len": "7",
+          "ref": "const,const",
+          "rows": 883,
+          "filtered": 33.33,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=412 rows=100) (actual time=0.685..0.745 rows=100 loops=1)\n    -> Nested loop inner join  (cost=412 rows=883) (actual time=0.685..0.742 rows=100 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=250 rows=883) (actual time=0.684..0.686 rows=100 loops=1)\n            -> Filter: (f.dep_delay >= 15)  (cost=250 rows=883) (actual time=0.0618..0.648 rows=291 loops=1)\n                -> Index lookup on f using x_origin_date (origin_id=13930, flight_date=DATE'2026-01-01')  (cost=250 rows=883) (actual time=0.0612..0.624 rows=883 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=469e-6..483e-6 rows=1 loops=100)\n"
+    },
+    {
+      "experiment": "F1",
+      "design": "(origin_id, flight_date)",
+      "condition": "ORD (180,355 departures), all months",
+      "median_ms": 177.0,
+      "runs_ms": [
+        177.0,
+        177.0,
+        175.0
+      ],
+      "access_table": "f",
+      "flight_access": "range / x_origin_date",
+      "est_rows": 368440,
+      "extra": "Using index condition; Using where; Using filesort",
+      "sort_merge_passes_per_run": 1.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "range",
+          "possible_keys": "fk_flight_dest,x_origin_date",
+          "key": "x_origin_date",
+          "key_len": "7",
+          "ref": null,
+          "rows": 368440,
+          "filtered": 33.33,
+          "Extra": "Using index condition; Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=233343 rows=100) (actual time=175..175 rows=100 loops=1)\n    -> Nested loop inner join  (cost=233343 rows=368440) (actual time=175..175 rows=100 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=165798 rows=368440) (actual time=175..175 rows=100 loops=1)\n            -> Filter: (f.dep_delay >= 15)  (cost=165798 rows=368440) (actual time=1.21..166 rows=46394 loops=1)\n                -> Index range scan on f using x_origin_date over (origin_id = 13930 AND '2026-01-01' <= flight_date <= '2026-06-30'), with index condition: ((f.origin_id = 13930) and (f.flight_date between '2026-01-01' and '2026-06-30'))  (cost=165798 rows=368440) (actual time=1.21..161 rows=180355 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=598e-6..615e-6 rows=1 loops=100)\n"
+    },
+    {
+      "experiment": "F1",
+      "design": "(origin_id, flight_date)",
+      "condition": "PAE (753 departures), 1 day",
+      "median_ms": 0.01,
+      "runs_ms": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "access_table": "f",
+      "flight_access": "ref / x_origin_date",
+      "est_rows": 4,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ref",
+          "possible_keys": "fk_flight_dest,x_origin_date",
+          "key": "x_origin_date",
+          "key_len": "7",
+          "ref": "const,const",
+          "rows": 4,
+          "filtered": 33.33,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=1.87 rows=4) (actual time=0.00667..0.007 rows=2 loops=1)\n    -> Nested loop inner join  (cost=1.87 rows=4) (actual time=0.00658..0.00683 rows=2 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=1.13 rows=4) (actual time=0.00567..0.00575 rows=2 loops=1)\n            -> Filter: (f.dep_delay >= 15)  (cost=1.13 rows=4) (actual time=0.00458..0.00487 rows=2 loops=1)\n                -> Index lookup on f using x_origin_date (origin_id=14004, flight_date=DATE'2026-01-01')  (cost=1.13 rows=4) (actual time=0.00425..0.00467 rows=4 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.325 rows=1) (actual time=479e-6..479e-6 rows=1 loops=2)\n"
+    },
+    {
+      "experiment": "F1",
+      "design": "(origin_id, flight_date)",
+      "condition": "PAE (753 departures), all months",
+      "median_ms": 0.71,
+      "runs_ms": [
+        0.71,
+        0.7,
+        0.73
+      ],
+      "access_table": "f",
+      "flight_access": "range / x_origin_date",
+      "est_rows": 753,
+      "extra": "Using index condition; Using where; Using filesort",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "range",
+          "possible_keys": "fk_flight_dest,x_origin_date",
+          "key": "x_origin_date",
+          "key_len": "7",
+          "ref": null,
+          "rows": 753,
+          "filtered": 33.33,
+          "Extra": "Using index condition; Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=477 rows=100) (actual time=0.691..0.727 rows=80 loops=1)\n    -> Nested loop inner join  (cost=477 rows=753) (actual time=0.691..0.724 rows=80 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=339 rows=753) (actual time=0.69..0.692 rows=80 loops=1)\n            -> Filter: (f.dep_delay >= 15)  (cost=339 rows=753) (actual time=0.0665..0.682 rows=80 loops=1)\n                -> Index range scan on f using x_origin_date over (origin_id = 14004 AND '2026-01-01' <= flight_date <= '2026-06-30'), with index condition: ((f.origin_id = 14004) and (f.flight_date between '2026-01-01' and '2026-06-30'))  (cost=339 rows=753) (actual time=0.0662..0.666 rows=753 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=310e-6..327e-6 rows=1 loops=80)\n"
+    },
+    {
+      "experiment": "F1",
+      "design": "(flight_date, origin_id)",
+      "condition": "ORD (180,355 departures), 1 day",
+      "median_ms": 0.79,
+      "runs_ms": [
+        0.79,
+        0.79,
+        0.79
+      ],
+      "access_table": "f",
+      "flight_access": "ref / x_date_origin",
+      "est_rows": 883,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ref",
+          "possible_keys": "fk_flight_dest,x_date_origin",
+          "key": "x_date_origin",
+          "key_len": "7",
+          "ref": "const,const",
+          "rows": 883,
+          "filtered": 33.33,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=412 rows=100) (actual time=0.723..0.787 rows=100 loops=1)\n    -> Nested loop inner join  (cost=412 rows=883) (actual time=0.723..0.784 rows=100 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=250 rows=883) (actual time=0.722..0.724 rows=100 loops=1)\n            -> Filter: (f.dep_delay >= 15)  (cost=250 rows=883) (actual time=0.065..0.686 rows=291 loops=1)\n                -> Index lookup on f using x_date_origin (flight_date=DATE'2026-01-01', origin_id=13930)  (cost=250 rows=883) (actual time=0.0644..0.662 rows=883 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=500e-6..515e-6 rows=1 loops=100)\n"
+    },
+    {
+      "experiment": "F1",
+      "design": "(flight_date, origin_id)",
+      "condition": "ORD (180,355 departures), all months",
+      "median_ms": 825.0,
+      "runs_ms": [
+        839.0,
+        818.0,
+        825.0
+      ],
+      "access_table": "f",
+      "flight_access": "ALL / -",
+      "est_rows": 3473733,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 1.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": "fk_flight_dest,x_date_origin",
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 3473733,
+          "filtered": 1.67,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=713567 rows=100) (actual time=825..825 rows=100 loops=1)\n    -> Nested loop inner join  (cost=713567 rows=3.47e+6) (actual time=825..825 rows=100 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=351722 rows=3.47e+6) (actual time=825..825 rows=100 loops=1)\n            -> Filter: ((f.origin_id = 13930) and (f.flight_date between '2026-01-01' and '2026-06-30') and (f.dep_delay >= 15))  (cost=351722 rows=3.47e+6) (actual time=0.221..815 rows=46394 loops=1)\n                -> Table scan on f  (cost=351722 rows=3.47e+6) (actual time=0.174..712 rows=3.49e+6 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=614e-6..631e-6 rows=1 loops=100)\n"
+    },
+    {
+      "experiment": "F1",
+      "design": "(flight_date, origin_id)",
+      "condition": "PAE (753 departures), 1 day",
+      "median_ms": 0.01,
+      "runs_ms": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "access_table": "f",
+      "flight_access": "ref / x_date_origin",
+      "est_rows": 4,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ref",
+          "possible_keys": "fk_flight_dest,x_date_origin",
+          "key": "x_date_origin",
+          "key_len": "7",
+          "ref": "const,const",
+          "rows": 4,
+          "filtered": 33.33,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=1.87 rows=4) (actual time=0.007..0.00733 rows=2 loops=1)\n    -> Nested loop inner join  (cost=1.87 rows=4) (actual time=0.00692..0.00713 rows=2 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=1.13 rows=4) (actual time=0.00592..0.00592 rows=2 loops=1)\n            -> Filter: (f.dep_delay >= 15)  (cost=1.13 rows=4) (actual time=0.00479..0.00513 rows=2 loops=1)\n                -> Index lookup on f using x_date_origin (flight_date=DATE'2026-01-01', origin_id=14004)  (cost=1.13 rows=4) (actual time=0.00446..0.00492 rows=4 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.325 rows=1) (actual time=500e-6..500e-6 rows=1 loops=2)\n"
+    },
+    {
+      "experiment": "F1",
+      "design": "(flight_date, origin_id)",
+      "condition": "PAE (753 departures), all months",
+      "median_ms": 828.0,
+      "runs_ms": [
+        828.0,
+        828.0,
+        829.0
+      ],
+      "access_table": "f",
+      "flight_access": "ALL / -",
+      "est_rows": 3473733,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": "fk_flight_dest,x_date_origin",
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 3473733,
+          "filtered": 1.67,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=713567 rows=100) (actual time=829..829 rows=80 loops=1)\n    -> Nested loop inner join  (cost=713567 rows=3.47e+6) (actual time=829..829 rows=80 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=351722 rows=3.47e+6) (actual time=829..829 rows=80 loops=1)\n            -> Filter: ((f.origin_id = 14004) and (f.flight_date between '2026-01-01' and '2026-06-30') and (f.dep_delay >= 15))  (cost=351722 rows=3.47e+6) (actual time=18.4..829 rows=80 loops=1)\n                -> Table scan on f  (cost=351722 rows=3.47e+6) (actual time=0.195..753 rows=3.49e+6 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=459e-6..473e-6 rows=1 loops=80)\n"
+    },
+    {
+      "experiment": "F1-sweep",
+      "design": "optimizer's choice",
+      "condition": "1 days (0.5% of rows)",
+      "median_ms": 13.1,
+      "runs_ms": [
+        13.4,
+        13.1,
+        13.0
+      ],
+      "access_table": "f",
+      "flight_access": "ref / x_date",
+      "est_rows": 32368,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ref",
+          "possible_keys": "fk_flight_dest,x_date",
+          "key": "x_date",
+          "key_len": "3",
+          "ref": "const",
+          "rows": 32368,
+          "filtered": 3.33,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=11706 rows=100) (actual time=12.9..13 rows=100 loops=1)\n    -> Nested loop inner join  (cost=11706 rows=32368) (actual time=12.9..13 rows=100 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=8200 rows=32368) (actual time=12.9..12.9 rows=100 loops=1)\n            -> Filter: ((f.origin_id = 13930) and (f.dep_delay >= 15))  (cost=8200 rows=32368) (actual time=0.824..12.9 rows=291 loops=1)\n                -> Index lookup on f using x_date (flight_date=DATE'2026-01-01')  (cost=8200 rows=32368) (actual time=0.815..12.4 rows=17388 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=512e-6..527e-6 rows=1 loops=100)\n",
+      "range_days": 1,
+      "range_fraction": 0.005
+    },
+    {
+      "experiment": "F1-sweep",
+      "design": "FORCE INDEX (x_date)",
+      "condition": "1 days (0.5% of rows)",
+      "median_ms": 12.9,
+      "runs_ms": [
+        12.9,
+        12.8,
+        12.9
+      ],
+      "access_table": "f",
+      "flight_access": "ref / x_date",
+      "est_rows": 32368,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ref",
+          "possible_keys": "x_date",
+          "key": "x_date",
+          "key_len": "3",
+          "ref": "const",
+          "rows": 32368,
+          "filtered": 3.33,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=11706 rows=100) (actual time=12.8..12.9 rows=100 loops=1)\n    -> Nested loop inner join  (cost=11706 rows=32368) (actual time=12.8..12.9 rows=100 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=8200 rows=32368) (actual time=12.8..12.8 rows=100 loops=1)\n            -> Filter: ((f.origin_id = 13930) and (f.dep_delay >= 15))  (cost=8200 rows=32368) (actual time=0.808..12.8 rows=291 loops=1)\n                -> Index lookup on f using x_date (flight_date=DATE'2026-01-01')  (cost=8200 rows=32368) (actual time=0.799..12.3 rows=17388 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=515e-6..527e-6 rows=1 loops=100)\n",
+      "range_days": 1,
+      "range_fraction": 0.005
+    },
+    {
+      "experiment": "F1-sweep",
+      "design": "IGNORE INDEX (x_date): table scan",
+      "condition": "1 days (0.5% of rows)",
+      "median_ms": 828.0,
+      "runs_ms": [
+        806.0,
+        828.0,
+        843.0
+      ],
+      "access_table": "f",
+      "flight_access": "ALL / -",
+      "est_rows": 3472000,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": "fk_flight_dest",
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 3472000,
+          "filtered": 0.02,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=698907 rows=100) (actual time=843..843 rows=100 loops=1)\n    -> Nested loop inner join  (cost=698907 rows=3.47e+6) (actual time=843..843 rows=100 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=351548 rows=3.47e+6) (actual time=843..843 rows=100 loops=1)\n            -> Filter: ((f.flight_date = DATE'2026-01-01') and (f.origin_id = 13930) and (f.dep_delay >= 15))  (cost=351548 rows=3.47e+6) (actual time=0.822..843 rows=291 loops=1)\n                -> Table scan on f  (cost=351548 rows=3.47e+6) (actual time=0.194..756 rows=3.49e+6 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=580e-6..594e-6 rows=1 loops=100)\n",
+      "range_days": 1,
+      "range_fraction": 0.005
+    },
+    {
+      "experiment": "F1-sweep",
+      "design": "optimizer's choice",
+      "condition": "7 days (3.7% of rows)",
+      "median_ms": 120.0,
+      "runs_ms": [
+        189.0,
+        120.0,
+        112.0
+      ],
+      "access_table": "f",
+      "flight_access": "range / x_date",
+      "est_rows": 261562,
+      "extra": "Using index condition; Using where; Using filesort",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "range",
+          "possible_keys": "fk_flight_dest,x_date",
+          "key": "x_date",
+          "key_len": "3",
+          "ref": null,
+          "rows": 261562,
+          "filtered": 3.33,
+          "Extra": "Using index condition; Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=146039 rows=100) (actual time=112..112 rows=100 loops=1)\n    -> Nested loop inner join  (cost=146039 rows=261562) (actual time=112..112 rows=100 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=117703 rows=261562) (actual time=112..112 rows=100 loops=1)\n            -> Filter: ((f.origin_id = 13930) and (f.dep_delay >= 15))  (cost=117703 rows=261562) (actual time=1.03..112 rows=1318 loops=1)\n                -> Index range scan on f using x_date over ('2026-01-01' <= flight_date <= '2026-01-07'), with index condition: (f.flight_date between '2026-01-01' and '2026-01-07')  (cost=117703 rows=261562) (actual time=1.02..108 rows=129046 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=528e-6..545e-6 rows=1 loops=100)\n",
+      "range_days": 7,
+      "range_fraction": 0.037
+    },
+    {
+      "experiment": "F1-sweep",
+      "design": "FORCE INDEX (x_date)",
+      "condition": "7 days (3.7% of rows)",
+      "median_ms": 141.0,
+      "runs_ms": [
+        162.0,
+        141.0,
+        120.0
+      ],
+      "access_table": "f",
+      "flight_access": "range / x_date",
+      "est_rows": 261562,
+      "extra": "Using index condition; Using where; Using filesort",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "range",
+          "possible_keys": "x_date",
+          "key": "x_date",
+          "key_len": "3",
+          "ref": null,
+          "rows": 261562,
+          "filtered": 3.33,
+          "Extra": "Using index condition; Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=146039 rows=100) (actual time=120..120 rows=100 loops=1)\n    -> Nested loop inner join  (cost=146039 rows=261562) (actual time=120..120 rows=100 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=117703 rows=261562) (actual time=120..120 rows=100 loops=1)\n            -> Filter: ((f.origin_id = 13930) and (f.dep_delay >= 15))  (cost=117703 rows=261562) (actual time=1.13..120 rows=1318 loops=1)\n                -> Index range scan on f using x_date over ('2026-01-01' <= flight_date <= '2026-01-07'), with index condition: (f.flight_date between '2026-01-01' and '2026-01-07')  (cost=117703 rows=261562) (actual time=1.12..117 rows=129046 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=589e-6..606e-6 rows=1 loops=100)\n",
+      "range_days": 7,
+      "range_fraction": 0.037
+    },
+    {
+      "experiment": "F1-sweep",
+      "design": "IGNORE INDEX (x_date): table scan",
+      "condition": "7 days (3.7% of rows)",
+      "median_ms": 865.0,
+      "runs_ms": [
+        917.0,
+        860.0,
+        865.0
+      ],
+      "access_table": "f",
+      "flight_access": "ALL / -",
+      "est_rows": 3472000,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": "fk_flight_dest",
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 3472000,
+          "filtered": 0.37,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=701962 rows=100) (actual time=865..865 rows=100 loops=1)\n    -> Nested loop inner join  (cost=701962 rows=3.47e+6) (actual time=865..865 rows=100 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=351548 rows=3.47e+6) (actual time=865..865 rows=100 loops=1)\n            -> Filter: ((f.origin_id = 13930) and (f.flight_date between '2026-01-01' and '2026-01-07') and (f.dep_delay >= 15))  (cost=351548 rows=3.47e+6) (actual time=0.642..865 rows=1318 loops=1)\n                -> Table scan on f  (cost=351548 rows=3.47e+6) (actual time=0.221..761 rows=3.49e+6 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=589e-6..605e-6 rows=1 loops=100)\n",
+      "range_days": 7,
+      "range_fraction": 0.037
+    },
+    {
+      "experiment": "F1-sweep",
+      "design": "optimizer's choice",
+      "condition": "14 days (7.1% of rows)",
+      "median_ms": 221.0,
+      "runs_ms": [
+        234.0,
+        218.0,
+        221.0
+      ],
+      "access_table": "f",
+      "flight_access": "range / x_date",
+      "est_rows": 533596,
+      "extra": "Using index condition; Using where; Using filesort",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "range",
+          "possible_keys": "fk_flight_dest,x_date",
+          "key": "x_date",
+          "key_len": "3",
+          "ref": null,
+          "rows": 533596,
+          "filtered": 3.33,
+          "Extra": "Using index condition; Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=297924 rows=100) (actual time=220..221 rows=100 loops=1)\n    -> Nested loop inner join  (cost=297924 rows=533596) (actual time=220..221 rows=100 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=240118 rows=533596) (actual time=220..220 rows=100 loops=1)\n            -> Filter: ((f.origin_id = 13930) and (f.dep_delay >= 15))  (cost=240118 rows=533596) (actual time=1.06..220 rows=2476 loops=1)\n                -> Index range scan on f using x_date over ('2026-01-01' <= flight_date <= '2026-01-14'), with index condition: (f.flight_date between '2026-01-01' and '2026-01-14')  (cost=240118 rows=533596) (actual time=1.05..214 rows=249343 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=585e-6..601e-6 rows=1 loops=100)\n",
+      "range_days": 14,
+      "range_fraction": 0.0715
+    },
+    {
+      "experiment": "F1-sweep",
+      "design": "FORCE INDEX (x_date)",
+      "condition": "14 days (7.1% of rows)",
+      "median_ms": 213.0,
+      "runs_ms": [
+        215.0,
+        213.0,
+        212.0
+      ],
+      "access_table": "f",
+      "flight_access": "range / x_date",
+      "est_rows": 533596,
+      "extra": "Using index condition; Using where; Using filesort",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "range",
+          "possible_keys": "x_date",
+          "key": "x_date",
+          "key_len": "3",
+          "ref": null,
+          "rows": 533596,
+          "filtered": 3.33,
+          "Extra": "Using index condition; Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=297924 rows=100) (actual time=212..212 rows=100 loops=1)\n    -> Nested loop inner join  (cost=297924 rows=533596) (actual time=212..212 rows=100 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=240118 rows=533596) (actual time=212..212 rows=100 loops=1)\n            -> Filter: ((f.origin_id = 13930) and (f.dep_delay >= 15))  (cost=240118 rows=533596) (actual time=0.994..211 rows=2476 loops=1)\n                -> Index range scan on f using x_date over ('2026-01-01' <= flight_date <= '2026-01-14'), with index condition: (f.flight_date between '2026-01-01' and '2026-01-14')  (cost=240118 rows=533596) (actual time=0.984..205 rows=249343 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=555e-6..573e-6 rows=1 loops=100)\n",
+      "range_days": 14,
+      "range_fraction": 0.0715
+    },
+    {
+      "experiment": "F1-sweep",
+      "design": "IGNORE INDEX (x_date): table scan",
+      "condition": "14 days (7.1% of rows)",
+      "median_ms": 811.0,
+      "runs_ms": [
+        814.0,
+        808.0,
+        811.0
+      ],
+      "access_table": "f",
+      "flight_access": "ALL / -",
+      "est_rows": 3472000,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": "fk_flight_dest",
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 3472000,
+          "filtered": 0.37,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=701962 rows=100) (actual time=811..811 rows=100 loops=1)\n    -> Nested loop inner join  (cost=701962 rows=3.47e+6) (actual time=811..811 rows=100 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=351548 rows=3.47e+6) (actual time=811..811 rows=100 loops=1)\n            -> Filter: ((f.origin_id = 13930) and (f.flight_date between '2026-01-01' and '2026-01-14') and (f.dep_delay >= 15))  (cost=351548 rows=3.47e+6) (actual time=0.228..811 rows=2476 loops=1)\n                -> Table scan on f  (cost=351548 rows=3.47e+6) (actual time=0.18..712 rows=3.49e+6 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=580e-6..595e-6 rows=1 loops=100)\n",
+      "range_days": 14,
+      "range_fraction": 0.0715
+    },
+    {
+      "experiment": "F1-sweep",
+      "design": "optimizer's choice",
+      "condition": "30 days (15.2% of rows)",
+      "median_ms": 826.0,
+      "runs_ms": [
+        826.0,
+        821.0,
+        832.0
+      ],
+      "access_table": "f",
+      "flight_access": "ALL / -",
+      "est_rows": 3472000,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 1.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": "fk_flight_dest,x_date",
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 3472000,
+          "filtered": 1.07,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=707999 rows=100) (actual time=832..832 rows=100 loops=1)\n    -> Nested loop inner join  (cost=707999 rows=3.47e+6) (actual time=831..832 rows=100 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=351548 rows=3.47e+6) (actual time=831..831 rows=100 loops=1)\n            -> Filter: ((f.origin_id = 13930) and (f.flight_date between '2026-01-01' and '2026-01-30') and (f.dep_delay >= 15))  (cost=351548 rows=3.47e+6) (actual time=0.226..830 rows=6844 loops=1)\n                -> Table scan on f  (cost=351548 rows=3.47e+6) (actual time=0.178..729 rows=3.49e+6 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=613e-6..627e-6 rows=1 loops=100)\n",
+      "range_days": 30,
+      "range_fraction": 0.1515
+    },
+    {
+      "experiment": "F1-sweep",
+      "design": "FORCE INDEX (x_date)",
+      "condition": "30 days (15.2% of rows)",
+      "median_ms": 451.0,
+      "runs_ms": [
+        451.0,
+        451.0,
+        458.0
+      ],
+      "access_table": "f",
+      "flight_access": "range / x_date",
+      "est_rows": 1110186,
+      "extra": "Using index condition; Using where; Using filesort",
+      "sort_merge_passes_per_run": 1.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "range",
+          "possible_keys": "x_date",
+          "key": "x_date",
+          "key_len": "3",
+          "ref": null,
+          "rows": 1110186,
+          "filtered": 3.33,
+          "Extra": "Using index condition; Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=619853 rows=100) (actual time=458..458 rows=100 loops=1)\n    -> Nested loop inner join  (cost=619853 rows=1.11e+6) (actual time=458..458 rows=100 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=499584 rows=1.11e+6) (actual time=458..458 rows=100 loops=1)\n            -> Filter: ((f.origin_id = 13930) and (f.dep_delay >= 15))  (cost=499584 rows=1.11e+6) (actual time=1.01..456 rows=6844 loops=1)\n                -> Index range scan on f using x_date over ('2026-01-01' <= flight_date <= '2026-01-30'), with index condition: (f.flight_date between '2026-01-01' and '2026-01-30')  (cost=499584 rows=1.11e+6) (actual time=1..443 rows=528507 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=613e-6..630e-6 rows=1 loops=100)\n",
+      "range_days": 30,
+      "range_fraction": 0.1515
+    },
+    {
+      "experiment": "F1-sweep",
+      "design": "IGNORE INDEX (x_date): table scan",
+      "condition": "30 days (15.2% of rows)",
+      "median_ms": 838.0,
+      "runs_ms": [
+        838.0,
+        852.0,
+        832.0
+      ],
+      "access_table": "f",
+      "flight_access": "ALL / -",
+      "est_rows": 3472000,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 1.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": "fk_flight_dest",
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 3472000,
+          "filtered": 0.37,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=701962 rows=100) (actual time=832..832 rows=100 loops=1)\n    -> Nested loop inner join  (cost=701962 rows=3.47e+6) (actual time=832..832 rows=100 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=351548 rows=3.47e+6) (actual time=832..832 rows=100 loops=1)\n            -> Filter: ((f.origin_id = 13930) and (f.flight_date between '2026-01-01' and '2026-01-30') and (f.dep_delay >= 15))  (cost=351548 rows=3.47e+6) (actual time=0.237..830 rows=6844 loops=1)\n                -> Table scan on f  (cost=351548 rows=3.47e+6) (actual time=0.19..731 rows=3.49e+6 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=585e-6..599e-6 rows=1 loops=100)\n",
+      "range_days": 30,
+      "range_fraction": 0.1515
+    },
+    {
+      "experiment": "F1-sweep",
+      "design": "optimizer's choice",
+      "condition": "45 days (22.8% of rows)",
+      "median_ms": 830.0,
+      "runs_ms": [
+        830.0,
+        826.0,
+        844.0
+      ],
+      "access_table": "f",
+      "flight_access": "ALL / -",
+      "est_rows": 3472000,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 1.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": "fk_flight_dest,x_date",
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 3472000,
+          "filtered": 1.63,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=712862 rows=100) (actual time=844..844 rows=100 loops=1)\n    -> Nested loop inner join  (cost=712862 rows=3.47e+6) (actual time=844..844 rows=100 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=351548 rows=3.47e+6) (actual time=844..844 rows=100 loops=1)\n            -> Filter: ((f.origin_id = 13930) and (f.flight_date between '2026-01-01' and '2026-02-14') and (f.dep_delay >= 15))  (cost=351548 rows=3.47e+6) (actual time=0.234..841 rows=9479 loops=1)\n                -> Table scan on f  (cost=351548 rows=3.47e+6) (actual time=0.189..740 rows=3.49e+6 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=604e-6..622e-6 rows=1 loops=100)\n",
+      "range_days": 45,
+      "range_fraction": 0.2276
+    },
+    {
+      "experiment": "F1-sweep",
+      "design": "FORCE INDEX (x_date)",
+      "condition": "45 days (22.8% of rows)",
+      "median_ms": 687.0,
+      "runs_ms": [
+        687.0,
+        681.0,
+        690.0
+      ],
+      "access_table": "f",
+      "flight_access": "range / x_date",
+      "est_rows": 1693872,
+      "extra": "Using index condition; Using where; Using filesort",
+      "sort_merge_passes_per_run": 1.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "range",
+          "possible_keys": "x_date",
+          "key": "x_date",
+          "key_len": "3",
+          "ref": null,
+          "rows": 1693872,
+          "filtered": 3.33,
+          "Extra": "Using index condition; Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=945744 rows=100) (actual time=690..690 rows=100 loops=1)\n    -> Nested loop inner join  (cost=945744 rows=1.69e+6) (actual time=690..690 rows=100 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=762243 rows=1.69e+6) (actual time=690..690 rows=100 loops=1)\n            -> Filter: ((f.origin_id = 13930) and (f.dep_delay >= 15))  (cost=762243 rows=1.69e+6) (actual time=1.08..687 rows=9479 loops=1)\n                -> Index range scan on f using x_date over ('2026-01-01' <= flight_date <= '2026-02-14'), with index condition: (f.flight_date between '2026-01-01' and '2026-02-14')  (cost=762243 rows=1.69e+6) (actual time=1.07..668 rows=793908 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=645e-6..660e-6 rows=1 loops=100)\n",
+      "range_days": 45,
+      "range_fraction": 0.2276
+    },
+    {
+      "experiment": "F1-sweep",
+      "design": "IGNORE INDEX (x_date): table scan",
+      "condition": "45 days (22.8% of rows)",
+      "median_ms": 826.0,
+      "runs_ms": [
+        830.0,
+        826.0,
+        820.0
+      ],
+      "access_table": "f",
+      "flight_access": "ALL / -",
+      "est_rows": 3472000,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 1.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": "fk_flight_dest",
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 3472000,
+          "filtered": 0.37,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=701962 rows=100) (actual time=820..820 rows=100 loops=1)\n    -> Nested loop inner join  (cost=701962 rows=3.47e+6) (actual time=820..820 rows=100 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=351548 rows=3.47e+6) (actual time=820..820 rows=100 loops=1)\n            -> Filter: ((f.origin_id = 13930) and (f.flight_date between '2026-01-01' and '2026-02-14') and (f.dep_delay >= 15))  (cost=351548 rows=3.47e+6) (actual time=0.25..818 rows=9479 loops=1)\n                -> Table scan on f  (cost=351548 rows=3.47e+6) (actual time=0.202..716 rows=3.49e+6 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=614e-6..631e-6 rows=1 loops=100)\n",
+      "range_days": 45,
+      "range_fraction": 0.2276
+    },
+    {
+      "experiment": "F1-sweep",
+      "design": "optimizer's choice",
+      "condition": "60 days (30.9% of rows)",
+      "median_ms": 835.0,
+      "runs_ms": [
+        823.0,
+        835.0,
+        839.0
+      ],
+      "access_table": "f",
+      "flight_access": "ALL / -",
+      "est_rows": 3472000,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 1.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": "fk_flight_dest,x_date",
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 3472000,
+          "filtered": 1.67,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=713213 rows=100) (actual time=839..839 rows=100 loops=1)\n    -> Nested loop inner join  (cost=713213 rows=3.47e+6) (actual time=839..839 rows=100 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=351548 rows=3.47e+6) (actual time=839..839 rows=100 loops=1)\n            -> Filter: ((f.origin_id = 13930) and (f.flight_date between '2026-01-01' and '2026-03-01') and (f.dep_delay >= 15))  (cost=351548 rows=3.47e+6) (actual time=0.239..836 rows=12991 loops=1)\n                -> Table scan on f  (cost=351548 rows=3.47e+6) (actual time=0.19..735 rows=3.49e+6 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=650e-6..666e-6 rows=1 loops=100)\n",
+      "range_days": 60,
+      "range_fraction": 0.3093
+    },
+    {
+      "experiment": "F1-sweep",
+      "design": "FORCE INDEX (x_date)",
+      "condition": "60 days (30.9% of rows)",
+      "median_ms": 923.0,
+      "runs_ms": [
+        936.0,
+        923.0,
+        921.0
+      ],
+      "access_table": "f",
+      "flight_access": "range / x_date",
+      "est_rows": 1736000,
+      "extra": "Using index condition; Using where; Using filesort",
+      "sort_merge_passes_per_run": 1.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "range",
+          "possible_keys": "x_date",
+          "key": "x_date",
+          "key_len": "3",
+          "ref": null,
+          "rows": 1736000,
+          "filtered": 3.33,
+          "Extra": "Using index condition; Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=969265 rows=100) (actual time=921..921 rows=100 loops=1)\n    -> Nested loop inner join  (cost=969265 rows=1.74e+6) (actual time=921..921 rows=100 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=781200 rows=1.74e+6) (actual time=921..921 rows=100 loops=1)\n            -> Filter: ((f.origin_id = 13930) and (f.dep_delay >= 15))  (cost=781200 rows=1.74e+6) (actual time=1.07..918 rows=12991 loops=1)\n                -> Index range scan on f using x_date over ('2026-01-01' <= flight_date <= '2026-03-01'), with index condition: (f.flight_date between '2026-01-01' and '2026-03-01')  (cost=781200 rows=1.74e+6) (actual time=1.06..893 rows=1.08e+6 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=681e-6..700e-6 rows=1 loops=100)\n",
+      "range_days": 60,
+      "range_fraction": 0.3093
+    },
+    {
+      "experiment": "F1-sweep",
+      "design": "IGNORE INDEX (x_date): table scan",
+      "condition": "60 days (30.9% of rows)",
+      "median_ms": 821.0,
+      "runs_ms": [
+        823.0,
+        821.0,
+        811.0
+      ],
+      "access_table": "f",
+      "flight_access": "ALL / -",
+      "est_rows": 3472000,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 1.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": "fk_flight_dest",
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 3472000,
+          "filtered": 0.37,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=701962 rows=100) (actual time=811..811 rows=100 loops=1)\n    -> Nested loop inner join  (cost=701962 rows=3.47e+6) (actual time=811..811 rows=100 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=351548 rows=3.47e+6) (actual time=811..811 rows=100 loops=1)\n            -> Filter: ((f.origin_id = 13930) and (f.flight_date between '2026-01-01' and '2026-03-01') and (f.dep_delay >= 15))  (cost=351548 rows=3.47e+6) (actual time=0.224..808 rows=12991 loops=1)\n                -> Table scan on f  (cost=351548 rows=3.47e+6) (actual time=0.177..708 rows=3.49e+6 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=614e-6..630e-6 rows=1 loops=100)\n",
+      "range_days": 60,
+      "range_fraction": 0.3093
+    },
+    {
+      "experiment": "F1-sweep",
+      "design": "optimizer's choice",
+      "condition": "90 days (47.9% of rows)",
+      "median_ms": 832.0,
+      "runs_ms": [
+        820.0,
+        841.0,
+        832.0
+      ],
+      "access_table": "f",
+      "flight_access": "ALL / -",
+      "est_rows": 3472000,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 1.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": "fk_flight_dest,x_date",
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 3472000,
+          "filtered": 1.67,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=713213 rows=100) (actual time=832..832 rows=100 loops=1)\n    -> Nested loop inner join  (cost=713213 rows=3.47e+6) (actual time=832..832 rows=100 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=351548 rows=3.47e+6) (actual time=832..832 rows=100 loops=1)\n            -> Filter: ((f.origin_id = 13930) and (f.flight_date between '2026-01-01' and '2026-03-31') and (f.dep_delay >= 15))  (cost=351548 rows=3.47e+6) (actual time=0.237..827 rows=21961 loops=1)\n                -> Table scan on f  (cost=351548 rows=3.47e+6) (actual time=0.19..728 rows=3.49e+6 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=605e-6..618e-6 rows=1 loops=100)\n",
+      "range_days": 90,
+      "range_fraction": 0.4791
+    },
+    {
+      "experiment": "F1-sweep",
+      "design": "FORCE INDEX (x_date)",
+      "condition": "90 days (47.9% of rows)",
+      "median_ms": 1439.0,
+      "runs_ms": [
+        1437.0,
+        1440.0,
+        1439.0
+      ],
+      "access_table": "f",
+      "flight_access": "range / x_date",
+      "est_rows": 1736000,
+      "extra": "Using index condition; Using where; Using filesort",
+      "sort_merge_passes_per_run": 1.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "range",
+          "possible_keys": "x_date",
+          "key": "x_date",
+          "key_len": "3",
+          "ref": null,
+          "rows": 1736000,
+          "filtered": 3.33,
+          "Extra": "Using index condition; Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=969265 rows=100) (actual time=1439..1439 rows=100 loops=1)\n    -> Nested loop inner join  (cost=969265 rows=1.74e+6) (actual time=1439..1439 rows=100 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=781200 rows=1.74e+6) (actual time=1439..1439 rows=100 loops=1)\n            -> Filter: ((f.origin_id = 13930) and (f.dep_delay >= 15))  (cost=781200 rows=1.74e+6) (actual time=1.12..1433 rows=21961 loops=1)\n                -> Index range scan on f using x_date over ('2026-01-01' <= flight_date <= '2026-03-31'), with index condition: (f.flight_date between '2026-01-01' and '2026-03-31')  (cost=781200 rows=1.74e+6) (actual time=1.11..1393 rows=1.67e+6 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=605e-6..620e-6 rows=1 loops=100)\n",
+      "range_days": 90,
+      "range_fraction": 0.4791
+    },
+    {
+      "experiment": "F1-sweep",
+      "design": "IGNORE INDEX (x_date): table scan",
+      "condition": "90 days (47.9% of rows)",
+      "median_ms": 825.0,
+      "runs_ms": [
+        824.0,
+        832.0,
+        825.0
+      ],
+      "access_table": "f",
+      "flight_access": "ALL / -",
+      "est_rows": 3472000,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 1.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": "fk_flight_dest",
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 3472000,
+          "filtered": 0.37,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=701962 rows=100) (actual time=825..825 rows=100 loops=1)\n    -> Nested loop inner join  (cost=701962 rows=3.47e+6) (actual time=825..825 rows=100 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=351548 rows=3.47e+6) (actual time=825..825 rows=100 loops=1)\n            -> Filter: ((f.origin_id = 13930) and (f.flight_date between '2026-01-01' and '2026-03-31') and (f.dep_delay >= 15))  (cost=351548 rows=3.47e+6) (actual time=0.234..820 rows=21961 loops=1)\n                -> Table scan on f  (cost=351548 rows=3.47e+6) (actual time=0.186..718 rows=3.49e+6 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=597e-6..610e-6 rows=1 loops=100)\n",
+      "range_days": 90,
+      "range_fraction": 0.4791
+    },
+    {
+      "experiment": "F1-sweep",
+      "design": "optimizer's choice",
+      "condition": "181 days (100.0% of rows)",
+      "median_ms": 827.0,
+      "runs_ms": [
+        822.0,
+        827.0,
+        827.0
+      ],
+      "access_table": "f",
+      "flight_access": "ALL / -",
+      "est_rows": 3472000,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 1.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": "fk_flight_dest,x_date",
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 3472000,
+          "filtered": 1.67,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=713213 rows=100) (actual time=827..827 rows=100 loops=1)\n    -> Nested loop inner join  (cost=713213 rows=3.47e+6) (actual time=827..827 rows=100 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=351548 rows=3.47e+6) (actual time=827..827 rows=100 loops=1)\n            -> Filter: ((f.origin_id = 13930) and (f.flight_date between '2026-01-01' and '2026-06-30') and (f.dep_delay >= 15))  (cost=351548 rows=3.47e+6) (actual time=0.227..815 rows=46394 loops=1)\n                -> Table scan on f  (cost=351548 rows=3.47e+6) (actual time=0.18..714 rows=3.49e+6 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=600e-6..613e-6 rows=1 loops=100)\n",
+      "range_days": 181,
+      "range_fraction": 1.0
+    },
+    {
+      "experiment": "F1-sweep",
+      "design": "FORCE INDEX (x_date)",
+      "condition": "181 days (100.0% of rows)",
+      "median_ms": 3002.0,
+      "runs_ms": [
+        3025.0,
+        2993.0,
+        3002.0
+      ],
+      "access_table": "f",
+      "flight_access": "range / x_date",
+      "est_rows": 1736000,
+      "extra": "Using index condition; Using where; Using filesort",
+      "sort_merge_passes_per_run": 1.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "range",
+          "possible_keys": "x_date",
+          "key": "x_date",
+          "key_len": "3",
+          "ref": null,
+          "rows": 1736000,
+          "filtered": 3.33,
+          "Extra": "Using index condition; Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=969265 rows=100) (actual time=3002..3002 rows=100 loops=1)\n    -> Nested loop inner join  (cost=969265 rows=1.74e+6) (actual time=3002..3002 rows=100 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=781200 rows=1.74e+6) (actual time=3002..3002 rows=100 loops=1)\n            -> Filter: ((f.origin_id = 13930) and (f.dep_delay >= 15))  (cost=781200 rows=1.74e+6) (actual time=1.08..2991 rows=46394 loops=1)\n                -> Index range scan on f using x_date over ('2026-01-01' <= flight_date <= '2026-06-30'), with index condition: (f.flight_date between '2026-01-01' and '2026-06-30')  (cost=781200 rows=1.74e+6) (actual time=1.07..2909 rows=3.49e+6 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=756e-6..769e-6 rows=1 loops=100)\n",
+      "range_days": 181,
+      "range_fraction": 1.0
+    },
+    {
+      "experiment": "F1-sweep",
+      "design": "IGNORE INDEX (x_date): table scan",
+      "condition": "181 days (100.0% of rows)",
+      "median_ms": 837.0,
+      "runs_ms": [
+        841.0,
+        837.0,
+        836.0
+      ],
+      "access_table": "f",
+      "flight_access": "ALL / -",
+      "est_rows": 3472000,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 1.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": "fk_flight_dest",
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 3472000,
+          "filtered": 0.37,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 100 row(s)  (cost=701962 rows=100) (actual time=836..836 rows=100 loops=1)\n    -> Nested loop inner join  (cost=701962 rows=3.47e+6) (actual time=836..836 rows=100 loops=1)\n        -> Sort: f.dep_delay DESC  (cost=351548 rows=3.47e+6) (actual time=836..836 rows=100 loops=1)\n            -> Filter: ((f.origin_id = 13930) and (f.flight_date between '2026-01-01' and '2026-06-30') and (f.dep_delay >= 15))  (cost=351548 rows=3.47e+6) (actual time=0.233..826 rows=46394 loops=1)\n                -> Table scan on f  (cost=351548 rows=3.47e+6) (actual time=0.186..724 rows=3.49e+6 loops=1)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=602e-6..616e-6 rows=1 loops=100)\n",
+      "range_days": 181,
+      "range_fraction": 1.0
+    },
+    {
+      "experiment": "F2",
+      "design": "no index",
+      "condition": "LIMIT 10",
+      "median_ms": 832.0,
+      "runs_ms": [
+        837.0,
+        831.0,
+        832.0
+      ],
+      "access_table": "f",
+      "flight_access": "ALL / -",
+      "est_rows": 3472000,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 4.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": "fk_flight_dest,fk_flight_origin",
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 3472000,
+          "filtered": 11.11,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "o",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.origin_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 10 row(s)  (cost=1.24e+6 rows=10) (actual time=832..832 rows=10 loops=1)\n    -> Nested loop inner join  (cost=1.24e+6 rows=3.47e+6) (actual time=832..832 rows=10 loops=1)\n        -> Nested loop inner join  (cost=795173 rows=3.47e+6) (actual time=832..832 rows=10 loops=1)\n            -> Sort: f.arr_delay DESC  (cost=351548 rows=3.47e+6) (actual time=832..832 rows=10 loops=1)\n                -> Filter: ((f.flight_date >= DATE'2026-01-01') and (f.flight_date < DATE'2026-01-08'))  (cost=351548 rows=3.47e+6) (actual time=0.149..803 rows=129046 loops=1)\n                    -> Table scan on f  (cost=351548 rows=3.47e+6) (actual time=0.149..662 rows=3.49e+6 loops=1)\n            -> Single-row index lookup on o using PRIMARY (airport_id=f.origin_id)  (cost=0.25 rows=1) (actual time=0.00163..0.00164 rows=1 loops=10)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=600e-6..608e-6 rows=1 loops=10)\n",
+      "priority_queue": false
+    },
+    {
+      "experiment": "F2",
+      "design": "no index",
+      "condition": "LIMIT 10, flight table only (no joins)",
+      "median_ms": 709.0,
+      "runs_ms": [
+        731.0,
+        709.0,
+        709.0
+      ],
+      "access_table": "f",
+      "flight_access": "ALL / -",
+      "est_rows": 3472000,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": null,
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 3472000,
+          "filtered": 11.11,
+          "Extra": "Using where; Using filesort"
+        }
+      ],
+      "plan": "-> Limit: 10 row(s)  (cost=351548 rows=10) (actual time=709..709 rows=10 loops=1)\n    -> Sort: f.arr_delay DESC, limit input to 10 row(s) per chunk  (cost=351548 rows=3.47e+6) (actual time=709..709 rows=10 loops=1)\n        -> Filter: ((f.flight_date >= DATE'2026-01-01') and (f.flight_date < DATE'2026-01-08'))  (cost=351548 rows=3.47e+6) (actual time=0.145..704 rows=129046 loops=1)\n            -> Table scan on f  (cost=351548 rows=3.47e+6) (actual time=0.144..569 rows=3.49e+6 loops=1)\n",
+      "priority_queue": true
+    },
+    {
+      "experiment": "F2",
+      "design": "no index",
+      "condition": "no LIMIT (sort all 129,046 rows of the week)",
+      "median_ms": 981.0,
+      "runs_ms": [
+        987.0,
+        981.0,
+        963.0
+      ],
+      "access_table": "f",
+      "flight_access": "ALL / -",
+      "est_rows": 3472000,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 4.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": "fk_flight_dest,fk_flight_origin",
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 3472000,
+          "filtered": 11.11,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "o",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.origin_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Nested loop inner join  (cost=1.24e+6 rows=3.47e+6) (actual time=827..963 rows=129046 loops=1)\n    -> Nested loop inner join  (cost=795173 rows=3.47e+6) (actual time=827..895 rows=129046 loops=1)\n        -> Sort: f.arr_delay DESC  (cost=351548 rows=3.47e+6) (actual time=827..830 rows=129046 loops=1)\n            -> Filter: ((f.flight_date >= DATE'2026-01-01') and (f.flight_date < DATE'2026-01-08'))  (cost=351548 rows=3.47e+6) (actual time=0.161..798 rows=129046 loops=1)\n                -> Table scan on f  (cost=351548 rows=3.47e+6) (actual time=0.161..663 rows=3.49e+6 loops=1)\n        -> Single-row index lookup on o using PRIMARY (airport_id=f.origin_id)  (cost=0.25 rows=1) (actual time=405e-6..421e-6 rows=1 loops=129046)\n    -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=439e-6..455e-6 rows=1 loops=129046)\n",
+      "priority_queue": null
+    },
+    {
+      "experiment": "F2",
+      "design": "(arr_delay)",
+      "condition": "LIMIT 10",
+      "median_ms": 0.19,
+      "runs_ms": [
+        0.2,
+        0.19,
+        0.19
+      ],
+      "access_table": "f",
+      "flight_access": "index / x_arr_delay",
+      "est_rows": 10,
+      "extra": "Using where; Backward index scan",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "index",
+          "possible_keys": "fk_flight_dest,fk_flight_origin",
+          "key": "x_arr_delay",
+          "key_len": "3",
+          "ref": null,
+          "rows": 10,
+          "filtered": 11.11,
+          "Extra": "Using where; Backward index scan"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "o",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.origin_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 10 row(s)  (cost=192900 rows=1.11) (actual time=0.0135..0.19 rows=10 loops=1)\n    -> Nested loop inner join  (cost=192900 rows=1.11) (actual time=0.0134..0.19 rows=10 loops=1)\n        -> Nested loop inner join  (cost=96450 rows=1.11) (actual time=0.0126..0.185 rows=10 loops=1)\n            -> Filter: ((f.flight_date >= DATE'2026-01-01') and (f.flight_date < DATE'2026-01-08'))  (cost=0.901 rows=1.11) (actual time=0.0115..0.178 rows=10 loops=1)\n                -> Index scan on f using x_arr_delay (reverse)  (cost=0.901 rows=10) (actual time=0.0102..0.169 rows=207 loops=1)\n            -> Single-row index lookup on o using PRIMARY (airport_id=f.origin_id)  (cost=0.25 rows=1) (actual time=567e-6..571e-6 rows=1 loops=10)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=442e-6..442e-6 rows=1 loops=10)\n",
+      "priority_queue": null
+    },
+    {
+      "experiment": "F2",
+      "design": "(arr_delay)",
+      "condition": "LIMIT 10, flight table only (no joins)",
+      "median_ms": 0.17,
+      "runs_ms": [
+        0.17,
+        0.17,
+        0.17
+      ],
+      "access_table": "f",
+      "flight_access": "index / x_arr_delay",
+      "est_rows": 10,
+      "extra": "Using where; Backward index scan",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "index",
+          "possible_keys": null,
+          "key": "x_arr_delay",
+          "key_len": "3",
+          "ref": null,
+          "rows": 10,
+          "filtered": 11.11,
+          "Extra": "Using where; Backward index scan"
+        }
+      ],
+      "plan": "-> Limit: 10 row(s)  (cost=0.901 rows=1.11) (actual time=0.0109..0.172 rows=10 loops=1)\n    -> Filter: ((f.flight_date >= DATE'2026-01-01') and (f.flight_date < DATE'2026-01-08'))  (cost=0.901 rows=1.11) (actual time=0.0109..0.172 rows=10 loops=1)\n        -> Index scan on f using x_arr_delay (reverse)  (cost=0.901 rows=10) (actual time=0.00971..0.163 rows=207 loops=1)\n",
+      "priority_queue": null
+    },
+    {
+      "experiment": "F2",
+      "design": "(arr_delay)",
+      "condition": "no LIMIT (sort all 129,046 rows of the week)",
+      "median_ms": 970.0,
+      "runs_ms": [
+        980.0,
+        970.0,
+        970.0
+      ],
+      "access_table": "f",
+      "flight_access": "ALL / -",
+      "est_rows": 3472866,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 4.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": "fk_flight_dest,fk_flight_origin",
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 3472866,
+          "filtered": 11.11,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "o",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.origin_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Nested loop inner join  (cost=1.24e+6 rows=3.47e+6) (actual time=834..970 rows=129046 loops=1)\n    -> Nested loop inner join  (cost=795371 rows=3.47e+6) (actual time=834..901 rows=129046 loops=1)\n        -> Sort: f.arr_delay DESC  (cost=351635 rows=3.47e+6) (actual time=834..837 rows=129046 loops=1)\n            -> Filter: ((f.flight_date >= DATE'2026-01-01') and (f.flight_date < DATE'2026-01-08'))  (cost=351635 rows=3.47e+6) (actual time=0.175..804 rows=129046 loops=1)\n                -> Table scan on f  (cost=351635 rows=3.47e+6) (actual time=0.174..664 rows=3.49e+6 loops=1)\n        -> Single-row index lookup on o using PRIMARY (airport_id=f.origin_id)  (cost=0.25 rows=1) (actual time=408e-6..423e-6 rows=1 loops=129046)\n    -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=441e-6..457e-6 rows=1 loops=129046)\n",
+      "priority_queue": null
+    },
+    {
+      "experiment": "F2",
+      "design": "(flight_date)",
+      "condition": "LIMIT 10",
+      "median_ms": 128.0,
+      "runs_ms": [
+        128.0,
+        129.0,
+        128.0
+      ],
+      "access_table": "f",
+      "flight_access": "range / x_date",
+      "est_rows": 261542,
+      "extra": "Using index condition; Using filesort",
+      "sort_merge_passes_per_run": 4.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "range",
+          "possible_keys": "fk_flight_dest,fk_flight_origin,x_date",
+          "key": "x_date",
+          "key_len": "3",
+          "ref": null,
+          "rows": 261542,
+          "filtered": 100.0,
+          "Extra": "Using index condition; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "o",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.origin_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Limit: 10 row(s)  (cost=300774 rows=10) (actual time=128..128 rows=10 loops=1)\n    -> Nested loop inner join  (cost=300774 rows=261542) (actual time=128..128 rows=10 loops=1)\n        -> Nested loop inner join  (cost=209234 rows=261542) (actual time=128..128 rows=10 loops=1)\n            -> Sort: f.arr_delay DESC  (cost=117694 rows=261542) (actual time=128..128 rows=10 loops=1)\n                -> Index range scan on f using x_date over ('2026-01-01' <= flight_date < '2026-01-08'), with index condition: ((f.flight_date >= DATE'2026-01-01') and (f.flight_date < DATE'2026-01-08'))  (cost=117694 rows=261542) (actual time=0.936..97.5 rows=129046 loops=1)\n            -> Single-row index lookup on o using PRIMARY (airport_id=f.origin_id)  (cost=0.25 rows=1) (actual time=0.00114..0.00115 rows=1 loops=10)\n        -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=608e-6..625e-6 rows=1 loops=10)\n",
+      "priority_queue": false
+    },
+    {
+      "experiment": "F2",
+      "design": "(flight_date)",
+      "condition": "LIMIT 10, flight table only (no joins)",
+      "median_ms": 97.7,
+      "runs_ms": [
+        97.7,
+        97.3,
+        98.2
+      ],
+      "access_table": "f",
+      "flight_access": "range / x_date",
+      "est_rows": 261542,
+      "extra": "Using index condition; Using filesort",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "range",
+          "possible_keys": "x_date",
+          "key": "x_date",
+          "key_len": "3",
+          "ref": null,
+          "rows": 261542,
+          "filtered": 100.0,
+          "Extra": "Using index condition; Using filesort"
+        }
+      ],
+      "plan": "-> Limit: 10 row(s)  (cost=117694 rows=10) (actual time=98.2..98.2 rows=10 loops=1)\n    -> Sort: f.arr_delay DESC, limit input to 10 row(s) per chunk  (cost=117694 rows=261542) (actual time=98.2..98.2 rows=10 loops=1)\n        -> Index range scan on f using x_date over ('2026-01-01' <= flight_date < '2026-01-08'), with index condition: ((f.flight_date >= DATE'2026-01-01') and (f.flight_date < DATE'2026-01-08'))  (cost=117694 rows=261542) (actual time=0.789..92.3 rows=129046 loops=1)\n",
+      "priority_queue": true
+    },
+    {
+      "experiment": "F2",
+      "design": "(flight_date)",
+      "condition": "no LIMIT (sort all 129,046 rows of the week)",
+      "median_ms": 266.0,
+      "runs_ms": [
+        266.0,
+        267.0,
+        264.0
+      ],
+      "access_table": "f",
+      "flight_access": "range / x_date",
+      "est_rows": 261542,
+      "extra": "Using index condition; Using filesort",
+      "sort_merge_passes_per_run": 4.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "range",
+          "possible_keys": "fk_flight_dest,fk_flight_origin,x_date",
+          "key": "x_date",
+          "key_len": "3",
+          "ref": null,
+          "rows": 261542,
+          "filtered": 100.0,
+          "Extra": "Using index condition; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "o",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.origin_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Nested loop inner join  (cost=300774 rows=261542) (actual time=127..264 rows=129046 loops=1)\n    -> Nested loop inner join  (cost=209234 rows=261542) (actual time=127..195 rows=129046 loops=1)\n        -> Sort: f.arr_delay DESC  (cost=117694 rows=261542) (actual time=127..131 rows=129046 loops=1)\n            -> Index range scan on f using x_date over ('2026-01-01' <= flight_date < '2026-01-08'), with index condition: ((f.flight_date >= DATE'2026-01-01') and (f.flight_date < DATE'2026-01-08'))  (cost=117694 rows=261542) (actual time=0.981..98.5 rows=129046 loops=1)\n        -> Single-row index lookup on o using PRIMARY (airport_id=f.origin_id)  (cost=0.25 rows=1) (actual time=409e-6..424e-6 rows=1 loops=129046)\n    -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=443e-6..458e-6 rows=1 loops=129046)\n",
+      "priority_queue": null
+    },
+    {
+      "experiment": "F2-sort",
+      "design": "sort_buffer_size = 32 KB",
+      "condition": "no LIMIT (129,046 rows)",
+      "median_ms": 969.0,
+      "runs_ms": [
+        969.0,
+        969.0,
+        965.0
+      ],
+      "access_table": "f",
+      "flight_access": "ALL / -",
+      "est_rows": 3476333,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 25.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": "fk_flight_dest,fk_flight_origin",
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 3476333,
+          "filtered": 11.11,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "o",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.origin_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Nested loop inner join  (cost=1.24e+6 rows=3.48e+6) (actual time=827..965 rows=129046 loops=1)\n    -> Nested loop inner join  (cost=796160 rows=3.48e+6) (actual time=827..896 rows=129046 loops=1)\n        -> Sort: f.arr_delay DESC  (cost=351982 rows=3.48e+6) (actual time=827..830 rows=129046 loops=1)\n            -> Filter: ((f.flight_date >= DATE'2026-01-01') and (f.flight_date < DATE'2026-01-08'))  (cost=351982 rows=3.48e+6) (actual time=0.164..798 rows=129046 loops=1)\n                -> Table scan on f  (cost=351982 rows=3.48e+6) (actual time=0.163..660 rows=3.49e+6 loops=1)\n        -> Single-row index lookup on o using PRIMARY (airport_id=f.origin_id)  (cost=0.25 rows=1) (actual time=413e-6..429e-6 rows=1 loops=129046)\n    -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=446e-6..462e-6 rows=1 loops=129046)\n",
+      "sort_buffer_bytes": 32768
+    },
+    {
+      "experiment": "F2-sort",
+      "design": "sort_buffer_size = 256 KB",
+      "condition": "no LIMIT (129,046 rows)",
+      "median_ms": 977.0,
+      "runs_ms": [
+        959.0,
+        985.0,
+        977.0
+      ],
+      "access_table": "f",
+      "flight_access": "ALL / -",
+      "est_rows": 3476333,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 4.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": "fk_flight_dest,fk_flight_origin",
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 3476333,
+          "filtered": 11.11,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "o",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.origin_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Nested loop inner join  (cost=1.24e+6 rows=3.48e+6) (actual time=842..977 rows=129046 loops=1)\n    -> Nested loop inner join  (cost=796160 rows=3.48e+6) (actual time=842..909 rows=129046 loops=1)\n        -> Sort: f.arr_delay DESC  (cost=351982 rows=3.48e+6) (actual time=842..845 rows=129046 loops=1)\n            -> Filter: ((f.flight_date >= DATE'2026-01-01') and (f.flight_date < DATE'2026-01-08'))  (cost=351982 rows=3.48e+6) (actual time=0.164..812 rows=129046 loops=1)\n                -> Table scan on f  (cost=351982 rows=3.48e+6) (actual time=0.163..671 rows=3.49e+6 loops=1)\n        -> Single-row index lookup on o using PRIMARY (airport_id=f.origin_id)  (cost=0.25 rows=1) (actual time=402e-6..418e-6 rows=1 loops=129046)\n    -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=435e-6..451e-6 rows=1 loops=129046)\n",
+      "sort_buffer_bytes": 262144
+    },
+    {
+      "experiment": "F2-sort",
+      "design": "sort_buffer_size = 1024 KB",
+      "condition": "no LIMIT (129,046 rows)",
+      "median_ms": 969.0,
+      "runs_ms": [
+        971.0,
+        969.0,
+        966.0
+      ],
+      "access_table": "f",
+      "flight_access": "ALL / -",
+      "est_rows": 3476333,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 1.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": "fk_flight_dest,fk_flight_origin",
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 3476333,
+          "filtered": 11.11,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "o",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.origin_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Nested loop inner join  (cost=1.24e+6 rows=3.48e+6) (actual time=830..966 rows=129046 loops=1)\n    -> Nested loop inner join  (cost=796160 rows=3.48e+6) (actual time=830..898 rows=129046 loops=1)\n        -> Sort: f.arr_delay DESC  (cost=351982 rows=3.48e+6) (actual time=830..833 rows=129046 loops=1)\n            -> Filter: ((f.flight_date >= DATE'2026-01-01') and (f.flight_date < DATE'2026-01-08'))  (cost=351982 rows=3.48e+6) (actual time=0.166..803 rows=129046 loops=1)\n                -> Table scan on f  (cost=351982 rows=3.48e+6) (actual time=0.165..665 rows=3.49e+6 loops=1)\n        -> Single-row index lookup on o using PRIMARY (airport_id=f.origin_id)  (cost=0.25 rows=1) (actual time=408e-6..424e-6 rows=1 loops=129046)\n    -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=441e-6..457e-6 rows=1 loops=129046)\n",
+      "sort_buffer_bytes": 1048576
+    },
+    {
+      "experiment": "F2-sort",
+      "design": "sort_buffer_size = 8192 KB",
+      "condition": "no LIMIT (129,046 rows)",
+      "median_ms": 991.0,
+      "runs_ms": [
+        991.0,
+        997.0,
+        982.0
+      ],
+      "access_table": "f",
+      "flight_access": "ALL / -",
+      "est_rows": 3476333,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": "fk_flight_dest,fk_flight_origin",
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 3476333,
+          "filtered": 11.11,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "o",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.origin_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Nested loop inner join  (cost=1.24e+6 rows=3.48e+6) (actual time=847..982 rows=129046 loops=1)\n    -> Nested loop inner join  (cost=796160 rows=3.48e+6) (actual time=847..913 rows=129046 loops=1)\n        -> Sort: f.arr_delay DESC  (cost=351982 rows=3.48e+6) (actual time=847..849 rows=129046 loops=1)\n            -> Filter: ((f.flight_date >= DATE'2026-01-01') and (f.flight_date < DATE'2026-01-08'))  (cost=351982 rows=3.48e+6) (actual time=0.175..824 rows=129046 loops=1)\n                -> Table scan on f  (cost=351982 rows=3.48e+6) (actual time=0.175..687 rows=3.49e+6 loops=1)\n        -> Single-row index lookup on o using PRIMARY (airport_id=f.origin_id)  (cost=0.25 rows=1) (actual time=406e-6..421e-6 rows=1 loops=129046)\n    -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=440e-6..456e-6 rows=1 loops=129046)\n",
+      "sort_buffer_bytes": 8388608
+    },
+    {
+      "experiment": "F3",
+      "design": "weather_hourly PK (airport_id, obs_hour_utc)",
+      "condition": "7 days",
+      "median_ms": 1363.0,
+      "runs_ms": [
+        1362.0,
+        1363.0,
+        1370.0
+      ],
+      "access_table": "w",
+      "flight_access": "eq_ref / PRIMARY",
+      "est_rows": 1,
+      "extra": "",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": "fk_flight_origin",
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 3469400,
+          "filtered": 0.11,
+          "Extra": "Using where; Using temporary; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "c",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.flight_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "w",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "9",
+          "ref": "flightdb.f.origin_id,flightdb.f.dep_hour_utc",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Sort: flight_group  (actual time=1370..1370 rows=3 loops=1)\n    -> Table scan on <temporary>  (actual time=1370..1370 rows=3 loops=1)\n        -> Aggregate using temporary table  (actual time=1370..1370 rows=3 loops=1)\n            -> Nested loop inner join  (cost=353986 rows=3855) (actual time=0.156..1312 rows=126993 loops=1)\n                -> Nested loop left join  (cost=352637 rows=3855) (actual time=0.153..1194 rows=126993 loops=1)\n                    -> Filter: ((f.diverted = 0) and (f.cancelled = 0) and (f.flight_date between '2026-01-01' and '2026-01-07'))  (cost=351288 rows=3855) (actual time=0.149..1115 rows=126993 loops=1)\n                        -> Table scan on f  (cost=351288 rows=3.47e+6) (actual time=0.148..649 rows=3.49e+6 loops=1)\n                    -> Single-row index lookup on c using PRIMARY (flight_id=f.flight_id)  (cost=0.25 rows=1) (actual time=549e-6..552e-6 rows=0.238 loops=126993)\n                -> Single-row index lookup on w using PRIMARY (airport_id=f.origin_id, obs_hour_utc=f.dep_hour_utc)  (cost=0.25 rows=1) (actual time=836e-6..853e-6 rows=1 loops=126993)\n"
+    },
+    {
+      "experiment": "F3",
+      "design": "weather_hourly PK (airport_id, obs_hour_utc)",
+      "condition": "all months",
+      "median_ms": 8106.0,
+      "runs_ms": [
+        8056.0,
+        8524.0,
+        8106.0
+      ],
+      "access_table": "w",
+      "flight_access": "eq_ref / PRIMARY",
+      "est_rows": 1,
+      "extra": "",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": "fk_flight_origin",
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 3469400,
+          "filtered": 0.11,
+          "Extra": "Using where; Using temporary; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "c",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.flight_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "w",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "9",
+          "ref": "flightdb.f.origin_id,flightdb.f.dep_hour_utc",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Sort: flight_group  (actual time=8106..8106 rows=3 loops=1)\n    -> Table scan on <temporary>  (actual time=8106..8106 rows=3 loops=1)\n        -> Aggregate using temporary table  (actual time=8106..8106 rows=3 loops=1)\n            -> Nested loop inner join  (cost=353986 rows=3855) (actual time=0.442..6567 rows=3.4e+6 loops=1)\n                -> Nested loop left join  (cost=352637 rows=3855) (actual time=0.436..3433 rows=3.4e+6 loops=1)\n                    -> Filter: ((f.diverted = 0) and (f.cancelled = 0) and (f.flight_date between '2026-01-01' and '2026-06-30'))  (cost=351288 rows=3855) (actual time=0.427..1340 rows=3.4e+6 loops=1)\n                        -> Table scan on f  (cost=351288 rows=3.47e+6) (actual time=0.426..789 rows=3.49e+6 loops=1)\n                    -> Single-row index lookup on c using PRIMARY (flight_id=f.flight_id)  (cost=0.25 rows=1) (actual time=546e-6..550e-6 rows=0.221 loops=3.4e+6)\n                -> Single-row index lookup on w using PRIMARY (airport_id=f.origin_id, obs_hour_utc=f.dep_hour_utc)  (cost=0.25 rows=1) (actual time=828e-6..844e-6 rows=1 loops=3.4e+6)\n"
+    },
+    {
+      "experiment": "F3",
+      "design": "copy of weather_hourly with no index",
+      "condition": "7 days",
+      "median_ms": 2044.0,
+      "runs_ms": [
+        2076.0,
+        2041.0,
+        2044.0
+      ],
+      "access_table": "w",
+      "flight_access": "ALL / -",
+      "est_rows": 1567020,
+      "extra": "Using temporary; Using filesort",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "w",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": null,
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 1567020,
+          "filtered": 100.0,
+          "Extra": "Using temporary; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": "fk_flight_origin",
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 3469400,
+          "filtered": 0.0,
+          "Extra": "Using where; Using join buffer (hash join)"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "c",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.flight_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Sort: flight_group  (actual time=2044..2044 rows=3 loops=1)\n    -> Table scan on <temporary>  (actual time=2044..2044 rows=3 loops=1)\n        -> Aggregate using temporary table  (actual time=2044..2044 rows=3 loops=1)\n            -> Nested loop left join  (cost=42.6e+6 rows=0.493) (actual time=521..1988 rows=126993 loops=1)\n                -> Inner hash join (f.dep_hour_utc = w.obs_hour_utc), (f.origin_id = w.airport_id)  (cost=42.6e+6 rows=0.493) (actual time=521..1903 rows=126993 loops=1)\n                    -> Filter: ((f.diverted = 0) and (f.cancelled = 0) and (f.flight_date between '2026-01-01' and '2026-01-07'))  (cost=27 rows=1.04) (actual time=0.164..1208 rows=126993 loops=1)\n                        -> Table scan on f  (cost=27 rows=3.47e+6) (actual time=0.161..645 rows=3.49e+6 loops=1)\n                    -> Hash\n                        -> Table scan on w  (cost=158040 rows=1.57e+6) (actual time=0.00558..317 rows=1.57e+6 loops=1)\n                -> Single-row index lookup on c using PRIMARY (flight_id=f.flight_id)  (cost=221e-9 rows=1) (actual time=605e-6..609e-6 rows=0.238 loops=126993)\n"
+    },
+    {
+      "experiment": "F3",
+      "design": "copy of weather_hourly with no index",
+      "condition": "all months",
+      "median_ms": 7376.0,
+      "runs_ms": [
+        8235.0,
+        7211.0,
+        7376.0
+      ],
+      "access_table": "w",
+      "flight_access": "ALL / -",
+      "est_rows": 1567020,
+      "extra": "Using temporary; Using filesort",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "w",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": null,
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 1567020,
+          "filtered": 100.0,
+          "Extra": "Using temporary; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": "fk_flight_origin",
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 3469400,
+          "filtered": 0.0,
+          "Extra": "Using where; Using join buffer (hash join)"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "c",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.flight_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Sort: flight_group  (actual time=7376..7376 rows=3 loops=1)\n    -> Table scan on <temporary>  (actual time=7376..7376 rows=3 loops=1)\n        -> Aggregate using temporary table  (actual time=7376..7376 rows=3 loops=1)\n            -> Nested loop left join  (cost=42.6e+6 rows=0.493) (actual time=588..5896 rows=3.4e+6 loops=1)\n                -> Inner hash join (f.dep_hour_utc = w.obs_hour_utc), (f.origin_id = w.airport_id)  (cost=42.6e+6 rows=0.493) (actual time=588..3452 rows=3.4e+6 loops=1)\n                    -> Filter: ((f.diverted = 0) and (f.cancelled = 0) and (f.flight_date between '2026-01-01' and '2026-06-30'))  (cost=27 rows=1.04) (actual time=0.16..1306 rows=3.4e+6 loops=1)\n                        -> Table scan on f  (cost=27 rows=3.47e+6) (actual time=0.156..670 rows=3.49e+6 loops=1)\n                    -> Hash\n                        -> Table scan on w  (cost=158040 rows=1.57e+6) (actual time=0.0206..338 rows=1.57e+6 loops=1)\n                -> Single-row index lookup on c using PRIMARY (flight_id=f.flight_id)  (cost=221e-9 rows=1) (actual time=650e-6..654e-6 rows=0.221 loops=3.4e+6)\n"
+    },
+    {
+      "experiment": "F3",
+      "design": "copy of weather_hourly with no index",
+      "condition": "all months, join_buffer_size = 32 MB",
+      "median_ms": 6462.0,
+      "runs_ms": [
+        6470.0,
+        6437.0,
+        6462.0
+      ],
+      "access_table": "w",
+      "flight_access": "ALL / -",
+      "est_rows": 1567020,
+      "extra": "Using temporary; Using filesort",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "w",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": null,
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 1567020,
+          "filtered": 100.0,
+          "Extra": "Using temporary; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": "fk_flight_origin",
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 3469400,
+          "filtered": 0.0,
+          "Extra": "Using where; Using join buffer (hash join)"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "c",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.flight_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Sort: flight_group  (actual time=6462..6462 rows=3 loops=1)\n    -> Table scan on <temporary>  (actual time=6462..6462 rows=3 loops=1)\n        -> Aggregate using temporary table  (actual time=6462..6462 rows=3 loops=1)\n            -> Nested loop left join  (cost=1e+6 rows=0.493) (actual time=461..4964 rows=3.4e+6 loops=1)\n                -> Inner hash join (f.dep_hour_utc = w.obs_hour_utc), (f.origin_id = w.airport_id)  (cost=1e+6 rows=0.493) (actual time=461..2884 rows=3.4e+6 loops=1)\n                    -> Filter: ((f.diverted = 0) and (f.cancelled = 0) and (f.flight_date between '2026-01-01' and '2026-06-30'))  (cost=0.433 rows=1.04) (actual time=0.166..1351 rows=3.4e+6 loops=1)\n                        -> Table scan on f  (cost=0.433 rows=3.47e+6) (actual time=0.162..711 rows=3.49e+6 loops=1)\n                    -> Hash\n                        -> Table scan on w  (cost=158040 rows=1.57e+6) (actual time=0.0289..326 rows=1.57e+6 loops=1)\n                -> Single-row index lookup on c using PRIMARY (flight_id=f.flight_id)  (cost=221e-9 rows=1) (actual time=542e-6..546e-6 rows=0.221 loops=3.4e+6)\n"
+    },
+    {
+      "experiment": "F4",
+      "design": "no index",
+      "condition": "tail N479AS, 2026-01-10",
+      "median_ms": 1040.0,
+      "runs_ms": [
+        1040.0,
+        1108.0,
+        934.0
+      ],
+      "access_table": "f",
+      "flight_access": "ALL / -",
+      "est_rows": 3473733,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ALL",
+          "possible_keys": "fk_flight_dest,fk_flight_origin",
+          "key": null,
+          "key_len": null,
+          "ref": null,
+          "rows": 3473733,
+          "filtered": 1.11,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "o",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.origin_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Nested loop inner join  (cost=1.07e+6 rows=3.47e+6) (actual time=934..934 rows=14 loops=1)\n    -> Nested loop inner join  (cost=708742 rows=3.47e+6) (actual time=934..934 rows=14 loops=1)\n        -> Sort: f.sched_dep_utc  (cost=351722 rows=3.47e+6) (actual time=934..934 rows=14 loops=1)\n            -> Filter: ((f.tail_number = 'N479AS') and (f.sched_dep_utc >= TIMESTAMP'2026-01-10 00:00:00') and (f.sched_dep_utc < TIMESTAMP'2026-01-11 00:00:00'))  (cost=351722 rows=3.47e+6) (actual time=23.5..934 rows=14 loops=1)\n                -> Table scan on f  (cost=351722 rows=3.47e+6) (actual time=0.244..813 rows=3.49e+6 loops=1)\n        -> Single-row index lookup on o using PRIMARY (airport_id=f.origin_id)  (cost=0.25 rows=1) (actual time=0.00146..0.00148 rows=1 loops=14)\n    -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.25 rows=1) (actual time=822e-6..834e-6 rows=1 loops=14)\n"
+    },
+    {
+      "experiment": "F4",
+      "design": "(tail_number)",
+      "condition": "tail N479AS, 2026-01-10",
+      "median_ms": 5.09,
+      "runs_ms": [
+        8.02,
+        5.09,
+        5.08
+      ],
+      "access_table": "f",
+      "flight_access": "ref / x_tail",
+      "est_rows": 1377,
+      "extra": "Using where; Using filesort",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "ref",
+          "possible_keys": "fk_flight_dest,fk_flight_origin,x_tail",
+          "key": "x_tail",
+          "key_len": "43",
+          "ref": "const",
+          "rows": 1377,
+          "filtered": 11.11,
+          "Extra": "Using where; Using filesort"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "o",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.origin_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Nested loop inner join  (cost=711 rows=1377) (actual time=5.02..5.08 rows=14 loops=1)\n    -> Nested loop inner join  (cost=535 rows=1377) (actual time=5.02..5.05 rows=14 loops=1)\n        -> Sort: f.sched_dep_utc  (cost=360 rows=1377) (actual time=5..5.01 rows=14 loops=1)\n            -> Filter: ((f.sched_dep_utc >= TIMESTAMP'2026-01-10 00:00:00') and (f.sched_dep_utc < TIMESTAMP'2026-01-11 00:00:00'))  (cost=360 rows=1377) (actual time=0.446..4.99 rows=14 loops=1)\n                -> Index lookup on f using x_tail (tail_number='N479AS')  (cost=360 rows=1377) (actual time=0.433..4.79 rows=1377 loops=1)\n        -> Single-row index lookup on o using PRIMARY (airport_id=f.origin_id)  (cost=0.251 rows=1) (actual time=0.00244..0.00248 rows=1 loops=14)\n    -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.251 rows=1) (actual time=0.00251..0.00255 rows=1 loops=14)\n"
+    },
+    {
+      "experiment": "F4",
+      "design": "(tail_number, sched_dep_utc)",
+      "condition": "tail N479AS, 2026-01-10",
+      "median_ms": 0.12,
+      "runs_ms": [
+        0.26,
+        0.12,
+        0.12
+      ],
+      "access_table": "f",
+      "flight_access": "range / x_tail_dep",
+      "est_rows": 14,
+      "extra": "Using index condition",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "range",
+          "possible_keys": "fk_flight_dest,fk_flight_origin,x_tail_dep",
+          "key": "x_tail_dep",
+          "key_len": "48",
+          "ref": null,
+          "rows": 14,
+          "filtered": 100.0,
+          "Extra": "Using index condition"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "o",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.origin_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Nested loop inner join  (cost=16.4 rows=14) (actual time=0.0871..0.123 rows=14 loops=1)\n    -> Nested loop inner join  (cost=11.5 rows=14) (actual time=0.0839..0.102 rows=14 loops=1)\n        -> Index range scan on f using x_tail_dep over (tail_number = 'N479AS' AND '2026-01-10 00:00:00' <= sched_dep_utc < '2026-01-11 00:00:00'), with index condition: ((f.tail_number = 'N479AS') and (f.sched_dep_utc >= TIMESTAMP'2026-01-10 00:00:00') and (f.sched_dep_utc < TIMESTAMP'2026-01-11 00:00:00'))  (cost=6.56 rows=14) (actual time=0.078..0.082 rows=14 loops=1)\n        -> Single-row index lookup on o using PRIMARY (airport_id=f.origin_id)  (cost=0.257 rows=1) (actual time=0.00129..0.00132 rows=1 loops=14)\n    -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.257 rows=1) (actual time=0.00127..0.0013 rows=1 loops=14)\n"
+    },
+    {
+      "experiment": "F4",
+      "design": "covering (tail_number, sched_dep_utc, carrier_code, flight_number, origin_id, dest_id, dep_delay, arr_delay)",
+      "condition": "tail N479AS, 2026-01-10",
+      "median_ms": 0.03,
+      "runs_ms": [
+        0.04,
+        0.03,
+        0.03
+      ],
+      "access_table": "f",
+      "flight_access": "range / x_tail_cover",
+      "est_rows": 14,
+      "extra": "Using where; Using index",
+      "sort_merge_passes_per_run": 0.0,
+      "explain": [
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "f",
+          "partitions": null,
+          "type": "range",
+          "possible_keys": "fk_flight_dest,fk_flight_origin,x_tail_cover",
+          "key": "x_tail_cover",
+          "key_len": "48",
+          "ref": null,
+          "rows": 14,
+          "filtered": 100.0,
+          "Extra": "Using where; Using index"
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "o",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.origin_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        },
+        {
+          "id": 1,
+          "select_type": "SIMPLE",
+          "table": "d",
+          "partitions": null,
+          "type": "eq_ref",
+          "possible_keys": "PRIMARY",
+          "key": "PRIMARY",
+          "key_len": "4",
+          "ref": "flightdb.f.dest_id",
+          "rows": 1,
+          "filtered": 100.0,
+          "Extra": null
+        }
+      ],
+      "plan": "-> Nested loop inner join  (cost=13.8 rows=14) (actual time=0.00917..0.0301 rows=14 loops=1)\n    -> Nested loop inner join  (cost=8.86 rows=14) (actual time=0.00808..0.02 rows=14 loops=1)\n        -> Filter: ((f.tail_number = 'N479AS') and (f.sched_dep_utc >= TIMESTAMP'2026-01-10 00:00:00') and (f.sched_dep_utc < TIMESTAMP'2026-01-11 00:00:00'))  (cost=3.96 rows=14) (actual time=0.00683..0.0103 rows=14 loops=1)\n            -> Covering index range scan on f using x_tail_cover over (tail_number = 'N479AS' AND '2026-01-10 00:00:00' <= sched_dep_utc < '2026-01-11 00:00:00')  (cost=3.96 rows=14) (actual time=0.00654..0.00829 rows=14 loops=1)\n        -> Single-row index lookup on o using PRIMARY (airport_id=f.origin_id)  (cost=0.257 rows=1) (actual time=575e-6..598e-6 rows=1 loops=14)\n    -> Single-row index lookup on d using PRIMARY (airport_id=f.dest_id)  (cost=0.257 rows=1) (actual time=598e-6..616e-6 rows=1 loops=14)\n"
+    }
+  ]
+}
